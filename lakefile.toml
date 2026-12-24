@@ -1,0 +1,8 @@
+name = "merkle-proof-lean"
+defaultTargets = ["MerkleProof", "Examples"]
+
+[[lean_lib]]
+name = "MerkleProof"
+
+[[lean_lib]]
+name = "Examples"
