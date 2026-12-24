@@ -107,8 +107,8 @@ theorem findCollision_spec [DecidableEq α] (x y : α) (p q : List (Step α))
           by_cases hc : compute H x p = compute H y q ∧ s = t
           · have hne' : ¬(x = y ∧ p = q) := fun e => hne ⟨e.1, by rw [e.2, hc.2]⟩
             obtain ⟨a, b, c, d, hf, hr⟩ := ih q hs hc.1 hne'
-            exact ⟨a, b, c, d, by simp only [findCollision, if_pos hc]; exact hf, hr⟩
-          · exact ⟨_, _, _, _, by simp only [findCollision, if_neg hc], h, hc⟩
+            exact ⟨a, b, c, d, by simp only [findCollision, ite_eq_left hc]; exact hf, hr⟩
+          · exact ⟨_, _, _, _, by simp only [findCollision, ite_eq_right hc], h, hc⟩
       | right s =>
         cases b with
         | left t => simp [sameShape] at hs
@@ -118,7 +118,7 @@ theorem findCollision_spec [DecidableEq α] (x y : α) (p q : List (Step α))
           by_cases hc : s = t ∧ compute H x p = compute H y q
           · have hne' : ¬(x = y ∧ p = q) := fun e => hne ⟨e.1, by rw [e.2, hc.1]⟩
             obtain ⟨a, b, c, d, hf, hr⟩ := ih q hs hc.2 hne'
-            exact ⟨a, b, c, d, by simp only [findCollision, if_pos hc]; exact hf, hr⟩
-          · exact ⟨_, _, _, _, by simp only [findCollision, if_neg hc], h, hc⟩
+            exact ⟨a, b, c, d, by simp only [findCollision, ite_eq_left hc]; exact hf, hr⟩
+          · exact ⟨_, _, _, _, by simp only [findCollision, ite_eq_right hc], h, hc⟩
 
 end Merkle
